@@ -11,21 +11,19 @@ Each phase focuses on a specific set of Python concepts through practical exampl
   
  --- 
 
-## 📂 Directory Structure
+## 📂 Repository Structure
 
 ```text
-Python/
+python-fundamentals/
 ├── .gitignore
 ├── README.md
-├── CLI-Based Projects/
-├── GUI-Based Projects/
-├── Phase 01 - Fundamentals/
-├── Phase 02 - Collections and Functions/
-├── Phase 03 - Program Structure/
-├── Phase 04 - Object-Oriented Programming/
-├── Phase 05 - Exception and File Handling
-├── Phase 06 -
-└── Phase 07 - 
+├── phase-01-fundamentals/                 
+├── phase-02-collections-and-functions/    
+├── phase-03-program-structure/            
+├── phase-04-object-oriented-programming/   
+├── phase-05-exceptions-and-file-handling/ 
+├── phase-06-real-world-python-concepts/    
+└── projects/                               # CLI projects from the Bro Code course
 
 ```
 
