@@ -8,7 +8,7 @@
 
 # app.py
 
-import _student
+import student
 
-_student.add_student("Fatima")
+student.add_student("Fatima")
 

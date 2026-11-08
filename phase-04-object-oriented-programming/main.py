@@ -1,4 +1,4 @@
-from _class import Car
+from car import Car
 
 car1 = Car("Fortuner" , 2026 , "Black" , False)   
 car2 = Car("BMW" , 2025 , "White" , True) 
