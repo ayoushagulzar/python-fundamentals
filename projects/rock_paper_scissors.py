@@ -8,7 +8,7 @@ computer = None
 
 print("\n-------------- ROCK , PAPER , SCISSORS GAME --------------\n")
 while running:
-    player = input("Enter a play_again (rock , paper , scissors): ").lower()
+    player = input("Enter your choice (rock , paper , scissors): ").lower()
     computer = random.play_again(options)
 
     if player not in options:
