@@ -52,7 +52,17 @@ dice_art = {
 
 dice = []
 total = 0
-num_of_dice = int(input("How many dice? "))
+
+while True:
+    try:
+        num_of_dice = int(input("How many dice? "))
+    except ValueError:
+        print("Please enter a whole number.")
+    else:
+        if num_of_dice >= 1:
+            break
+        print("You need at least 1 die.")
+
 
 for die in range(num_of_dice):
     dice.append(random.randint(1,6))
