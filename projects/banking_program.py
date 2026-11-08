@@ -1,31 +1,48 @@
 import time
-
+import math
 
 def show_balance(balance):
     print(f"Your balance is ${balance:.2f}")
 
 
 def deposit():
-    amount = float(input("Enter an amount to be deposited: "))
-    if amount <= 0:
-        print("Invalid amount! Amount must be greater than zero.")
-        return 0
-    else:
-        return amount
+    while True:
+        try:
+            amount = float(input("Enter an amount to be deposited: "))
+        except ValueError:
+            print("Please enter a valid amount.")
+            continue
+
+        if not math.isfinite(amount):       
+            print("Please enter a real amount.")
+            continue
+        if amount <= 0:
+            print("Invalid amount! Amount must be greater than zero.")
+            continue
+
+        return amount                 
 
 
 def withdraw(balance):
-    amount = float(input("Enter an amount to be withdrawn: "))
+    while True:
+        try:
+            amount = float(input("Enter an amount to be withdrawn: "))
+        except ValueError:
+            print("Please enter a valid amount.")
+            continue
 
-    if amount > balance:
-        print("Insufficient balance!")
-        return balance
-    elif amount <= 0:
-        print("Amount must be greater than zero.")
-        return balance
-    else:
-        balance -= amount
-        return balance
+        if not math.isfinite(amount):
+            print("Please enter a real amount.")
+            continue
+        if amount <= 0:
+            print("Amount must be greater than zero.")
+            continue
+
+        if amount > balance:
+            print("Insufficient balance!")
+            return balance                  
+
+        return balance - amount
 
 
 def main():
@@ -40,7 +57,11 @@ def main():
         print("4. Exit")
         print("-----------------------\n")
 
-        choice = int(input("Enter your choice (1-4): "))
+        try:
+            choice = int(input("Enter your choice (1-4): "))
+        except ValueError:
+            print("Please enter a number from 1 to 4.")
+            continue
 
         match choice:
             case 1:
