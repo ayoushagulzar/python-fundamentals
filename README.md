@@ -1,8 +1,3 @@
-![Purpose](https://img.shields.io/badge/PURPOSE-LEARNING%20REFERENCE-blue)
-![Language](https://img.shields.io/badge/LANGUAGE-PYTHON-yellow)
-![Focus](https://img.shields.io/badge/FOCUS-CORE%20PYTHON-green)
-![Tools](https://img.shields.io/badge/TOOLS-GIT%20%26%20GITHUB-orange)
-
 # 🐍 Python Fundamentals
 
 ## 📖 About
