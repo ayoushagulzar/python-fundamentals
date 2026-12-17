@@ -1,10 +1,14 @@
 import requests
 
-base_url = "https://pokeapi.co/api/v2/"
+BASE_URL = "https://pokeapi.co/api/v2/"
 
 def get_pokemon_info(name):
-    url = f"{base_url}/pokemon/{name}"
-    response = requests.get(url)
+    url = f"{BASE_URL}pokemon/{name.lower()}"
+    try:
+        response = requests.get(url, timeout=10)
+    except requests.RequestException as error:
+        print(f"Network error: {error}")
+        return None
 
     if response.status_code == 200:
         pokemon_data = response.json()
