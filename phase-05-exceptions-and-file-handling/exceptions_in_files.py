@@ -2,9 +2,13 @@
 # Creates a new file.
 # Raises FileExistsError if the file already exists.
 
+from pathlib import Path
+
+DATA_DIR = Path(__file__).parent / "data"
+
 # WRITING
 try:
-    with open("new_file.txt", "x") as file:
+    with open(DATA_DIR / "new_file.txt", "x") as file:
         file.write("New file created!")
 
 except FileExistsError:
@@ -12,7 +16,7 @@ except FileExistsError:
 
 # READING
 try:
-     with open("data.txt", "r") as file:
+     with open(DATA_DIR / "data.txt", "r") as file:
         content = file.read()
         print(content)
 

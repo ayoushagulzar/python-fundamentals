@@ -1,6 +1,8 @@
 import json
 import csv
+from pathlib import Path
 
+DATA_DIR = Path(__file__).parent / "data"
 # ========================= READING A .TXT FILE =========================
 
 # "r" = read mode
@@ -8,14 +10,14 @@ import csv
 
 print("\n .txt file output.")
 print("read entire data")
-with open("data.txt", "r") as file:
+with open(DATA_DIR / "data.txt", "r") as file:
     content = file.read()
 
 print(content)
 
 # ========================= read line by line ==========================
 print("\nread line by line")
-with open("data.txt", "r") as file:
+with open(DATA_DIR / "data.txt", "r") as file:
     for line in file:
         print(line.strip())
 
@@ -26,14 +28,14 @@ with open("data.txt", "r") as file:
 # ========================= READING A .JSON FILE =========================
 # Open the JSON file in read mode
 print("\n .json file output.")
-with open("student.json", "r") as file:
+with open(DATA_DIR / "student.json", "r") as file:
     student = json.load(file)  #Reads JSON from a file and converts it into Python data.
 
 print(student)
 
 # ========================= READING A .CSV FILE =========================
 print("\n .csv file output.")
-with open("students.csv", "r", newline="") as file:
+with open(DATA_DIR / "students.csv", "r", newline="") as file:
     reader = csv.reader(file)
 
     # Read each row
@@ -42,7 +44,7 @@ with open("students.csv", "r", newline="") as file:
 
 # ========================= READING CSV as DICTIONARIES =========================
 print("\n .csv using dictionaries file output.")
-with open("students.csv", "r", newline="") as file:
+with open(DATA_DIR / "students.csv", "r", newline="") as file:
     reader = csv.DictReader(file)
 
     for row in reader:

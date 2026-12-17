@@ -1,13 +1,15 @@
 import json
 import csv
+from pathlib import Path
 
+DATA_DIR = Path(__file__).parent / "data"
 # ========================= WRITING TO A .TXT FILE =========================
 
 # "w" = write mode
 # Creates the file if it doesn't exist.
 # Overwrites existing content if the file already exists.
 
-with open("data.txt", "w") as file:
+with open(DATA_DIR / "data.txt", "w") as file:
     file.write("Hello, World!\n")
     file.write("Learning File Handling in python.")
 
@@ -18,7 +20,7 @@ with open("data.txt", "w") as file:
 # Adds content to the end of the file.
 # Existing content is not overwritten.
 
-with open("data.txt", "a") as file:
+with open(DATA_DIR / "data.txt", "a") as file:
     file.write("\nThis is an additional line.")
 
 # ======================== WRITING TO A .JSON FILE ==============================
@@ -32,7 +34,7 @@ student = {
 }
 
 # Convert Python data into JSON and write it to a file
-with open("student.json", "w") as file:
+with open(DATA_DIR / "student.json", "w") as file:
     json.dump(student, file, indent=4) # indent=4 → Makes the JSON nicely formatted and readable
 
 # ======================== WRITING TO A .CSV FILE ==============================
@@ -46,7 +48,7 @@ students = [
 ]
 
 # newline="" prevents blank lines between rows
-with open("students.csv", "w", newline="") as file:
+with open(DATA_DIR / "students.csv", "w", newline="") as file:
     writer = csv.writer(file)
 
     # Write all rows to the CSV file
@@ -59,7 +61,7 @@ students = [
     {"Name": "Sara", "Age": 19, "Course": "SE"}
 ]
 
-with open("students.csv", "w", newline="") as file:
+with open(DATA_DIR / "students.csv", "w", newline="") as file:
     fieldnames = ["Name", "Age", "Course"]
 
     writer = csv.DictWriter(file, fieldnames=fieldnames)
