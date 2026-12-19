@@ -4,8 +4,8 @@ from pathlib import Path
 CURRENT_FILE = Path(__file__)
 CURRENT_DIR = CURRENT_FILE.parent
 
-print("Current file: ", CURRENT_FILE)
-print("Current directory: ", CURRENT_DIR)
+print("Current file:", CURRENT_FILE)
+print("Current directory:", CURRENT_DIR)
 
 # Join paths with the / operator
 SAMPLE_DIR = CURRENT_DIR / "sample_data"
@@ -18,12 +18,12 @@ SAMPLE_FILE.write_text("Hello from pathlib!")
 (SAMPLE_DIR / "notes.txt").write_text("Second file")
 
 # Check whether the file exists
-print("File exists: ", SAMPLE_FILE.exists())
+print("File exists:", SAMPLE_FILE.exists())
 
 # Read the file
 if SAMPLE_FILE.exists():
-    print("Contents: ", SAMPLE_FILE.read_text())
+    print("Contents:", SAMPLE_FILE.read_text())
 
-# Find all .txt files in the folder
-for txt_file in SAMPLE_DIR.glob("*.txt"):
-    print("Found: ", txt_file.name)
+# Find all .txt files in the folder (* -> means anything/any file)
+for txt_file in SAMPLE_DIR.glob("*.txt"): 
+    print("Found:", txt_file.name)
