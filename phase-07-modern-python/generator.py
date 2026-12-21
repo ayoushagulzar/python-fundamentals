@@ -1,7 +1,6 @@
 import sys
 
-
-# 1. Generator function: uses yield instead of return
+# Generator function: uses yield instead of return
 def count_up_to(n):
     print("Generator started")
     i = 1
@@ -10,7 +9,7 @@ def count_up_to(n):
         i += 1           # resumes from this line next time
 
 
-# 2. next(): ask for one value at a time
+# next(): ask for one value at a time
 gen = count_up_to(3)     # nothing runs yet
 print(gen)
 print(next(gen))         # 1
