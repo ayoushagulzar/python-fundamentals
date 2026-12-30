@@ -7,8 +7,8 @@ menu = {
     "biryani": 9.99,
     "coffee": 8.50,
     "shawarma": 5.99,
-    "soft Drink": 2.50,
-    "ice Cream": 3.99
+    "soft drink": 2.50,
+    "ice cream": 3.99
 }
 
 cart = []
@@ -25,6 +25,8 @@ while True:
         break
     elif food in menu:
         cart.append(food)
+    else:
+        print("Sorry, that's not on the menu.")    
 
 print("\n------- YOUR ORDER -------")
 for food in cart:
