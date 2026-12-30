@@ -27,7 +27,7 @@ class Rectangle:
     @height.setter
     def height(self , new_height):  
         if new_height > 0:
-            self._width = new_height
+            self._height = new_height
         else: 
             print("Height must be greater than zero.") 
               
@@ -40,4 +40,8 @@ rectangle.height = -6
 
 print(f"Width: {rectangle.width}") #new width = 5
 print(f"Height: {rectangle.height}") #height remain same since -6 < 0
+
+rectangle.height = 10
+print(f"Width: {rectangle.width}")    # still 5.0cm
+print(f"Height: {rectangle.height}")  # 10.0cm
         
