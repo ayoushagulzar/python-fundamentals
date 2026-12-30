@@ -1,8 +1,13 @@
 # 🐍 Python Fundamentals
 
-![Purpose](https://img.shields.io/badge/PURPOSE-LEARNING%20REFERENCE-blue)
-![Language](https://img.shields.io/badge/LANGUAGE-PYTHON-yellow)
-![Tools](https://img.shields.io/badge/TOOLS-GIT%20%26%20GITHUB-orange)
+<p align="center">
+  <img src="https://img.shields.io/badge/PURPOSE-LEARNING%20REFERENCE-3DA9FC?style=for-the-badge&labelColor=2B3042" alt="Purpose: Learning Reference">
+  <img src="https://img.shields.io/badge/LANGUAGE-PYTHON-7057E8?style=for-the-badge&labelColor=2B3042" alt="Language: Python">
+  <img src="https://img.shields.io/badge/FOCUS-CORE%20PYTHON-D63384?style=for-the-badge&labelColor=2B3042" alt="Focus: Core Python">
+  <img src="https://img.shields.io/badge/TOOLS-GIT%20%26%20GITHUB-E67E22?style=for-the-badge&labelColor=2B3042" alt="Tools: Git and GitHub">
+</p>
+
+---
 
 ## 📖 About
 
