@@ -32,7 +32,7 @@ def add_student():
 
     while True:
         email = input ("Enter your university email address (e.g. abc@nu.edu.pk): ")
-        if "@nu" not in email or ".edu.pk" not in email:
+        if not email.endswith("@nu.edu.pk") or email.startswith("@"):
             print("Please enter a valid email.\n")
         elif any(student["Email"] == email for student in students.values()):
             print("Email already exists.\n")     
@@ -57,42 +57,22 @@ def add_marks():
         print("Student ID not found!")
         return
 
-    print(f"\nStudent ID: {student_id}")        
-    while True:
-        OOP_marks = float(input("Enter you OOP marks (0-100): "))
-        if OOP_marks < 0 or OOP_marks > 100:
-            print("Marks out of range! please enter (0-100)\n")
-        else:
-            students[student_id]["Marks"]["OOP"] = OOP_marks
-            break
-    while True:        
-        DLD_marks = float(input("Enter you DLD marks (0-100): "))
-        if DLD_marks < 0 or DLD_marks > 100:
-            print("Marks out of range! please enter (0-100)\n")
-        else:
-            students[student_id]["Marks"]["DLD"] = DLD_marks
-            break            
-    while True:
-        MVC_marks = float(input("Enter you MVC marks (0-100): "))
-        if MVC_marks < 0 or MVC_marks > 100:
-            print("Marks out of range! please enter (0-100)\n")
-        else:
-            students[student_id]["Marks"]["MVC"] = MVC_marks
-            break
-    while True:
-        CCE_marks = float(input("Enter you CCE marks (0-100): "))
-        if CCE_marks < 0 or CCE_marks > 100:
-            print("Marks out of range! please enter (0-100)\n")
-        else:
-            students[student_id]["Marks"]["CCE"] = CCE_marks 
-            break            
-    while True:
-        PST_marks = float(input("Enter you PST marks (0-100): "))
-        if PST_marks < 0 or PST_marks > 100:
-            print("Marks out of range! please enter (0-100)\n")
-        else:
-            students[student_id]["Marks"]["PST"] = PST_marks 
-            break   
+    print(f"\nStudent ID: {student_id}") 
+    
+    for subject in ("OOP", "DLD", "MVC", "CCE", "PST"): 
+        while True:       
+            try:
+                marks = float(input(f"Enter your {subject} marks (0-100): "))
+            except ValueError:
+                print("Please enter a number.\n")
+                continue
+
+            if not 0 <= marks <= 100:
+                print("Marks out of range! Please enter 0-100.\n")
+                continue
+            
+            students[student_id]["Marks"][subject] = marks
+            break 
         
     print("Marks added successfully!\n")     
  
@@ -123,29 +103,32 @@ def calculate_average():
 
     average = sum(marks.values()) / len(marks)
     print(f"\nStudent ID: {student_id}")
-    print(f"Average: {average}")
+    print(f"Average: {average:.2f}")
 
         
 # ===================================== FIND TOPPER ======================================
 def find_topper():
-    highest_avg = 0
+    highest_avg = -1
     topper = None 
 
     for student_id , student in students.items():
         marks = student["Marks"]
 
         if not marks:
-            print("Marks not found!")
-            return
+            print(f"{student['Name']}'s marks not found!")
+            continue
 
         average = sum(marks.values()) / len(marks)
 
         if average > highest_avg:
             highest_avg = average
             topper = student_id
-
-        print(f"\nTopper: {students[topper]["Name"]}")
-        print(f"Average: {highest_avg:.2f}")
+    if topper is None:
+        print("no topper found!")
+        return
+    
+    print(f"\nTopper: {students[topper]["Name"]}")
+    print(f"Average: {highest_avg:.2f}")
    
 
 # =============================== SEARCH STUDENT FUNCTION ================================
@@ -209,8 +192,8 @@ def main():
         print("------------------------------\n")
 
         choice = input("Enter your choice (1-8): ")
-
-        if not choice.isdigit() or not 1 <= int(choice) <= 8:
+            
+        if choice not in ("1", "2", "3", "4", "5", "6", "7", "8"):
             print("Invalid choice! Please choose from 1 to 8.")
             continue
 
