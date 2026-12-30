@@ -22,5 +22,5 @@ print()
 
 #small example 2: Circumference of circle
 radius = float(input("Enter radius of a circle: "))
-circumference = 2 * math.pi * (radius**2) #radius square = radius **2
+circumference = 2 * math.pi * radius      #radius square = radius **2
 print(f"Circumference = {round(circumference ,2)}")
