@@ -9,10 +9,10 @@ computer = None
 print("\n-------------- ROCK , PAPER , SCISSORS GAME --------------\n")
 while running:
     player = input("Enter your choice (rock , paper , scissors): ").lower()
-    computer = random.play_again(options)
+    computer = random.choice(options)
 
     if player not in options:
-        print("Invalid play_again!")
+        print("Invalid choice!")
     elif player == computer:
         print(f"Computer chose {computer}")
         print("It's a tie!")
