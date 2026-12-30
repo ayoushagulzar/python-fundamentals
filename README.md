@@ -11,7 +11,7 @@
 
 ## 📖 About
 
-This repository contains my python learning: practice programs, concept examples and small CLI projects, organized into eight phases from basic syntax to modern Python and tooling.
+This repository contains my Python learning: practice programs, concept examples and small CLI projects, organized into eight phases from basic syntax to modern Python and tooling.
 
 ---
 
@@ -100,7 +100,8 @@ python -m pytest
 
 ## 📚 Source
 
-- Bro Code – Python Full Course
+- Bro Code – Python Full Course (phases 1–6)
+- Claude – phases 7 and 8
 
 ---
 
