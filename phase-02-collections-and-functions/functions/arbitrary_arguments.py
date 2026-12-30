@@ -35,10 +35,10 @@ def shiping_label(*args , **kwargs):
         print(arg , end = " ")
     print()
     print(f"{kwargs.get('street')}")
-    print(f"{kwargs.get('city')} , {kwargs.get('state')} , {kwargs.get('zip  ')} ")
+    print(f"{kwargs.get('city')} , {kwargs.get('state')} , {kwargs.get('zip')} ")
 
 shiping_label("Dr." , "Alicia" , "Jackson",
-              street = "123 fake street",
-              city = "Hyderabad",
-              state = "ABC",
-               zip = "54321")         
+            street = "123 fake street",
+            city = "Hyderabad",
+            state = "ABC",
+            zip = "54321")         
